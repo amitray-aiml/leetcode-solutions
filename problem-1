@@ -1,0 +1,32 @@
+class Solution {
+public:
+    int mySqrt(int x) {
+        // Base cases: sqrt(0) = 0, sqrt(1) = 1
+        if (x < 2) {
+            return x;
+        }
+        
+        int left = 1;
+        int right = x / 2;
+        int ans = 0;
+        
+        while (left <= right) {
+            // Prevents (left + right) from overflowing
+            int mid = left + (right - left) / 2;
+            
+            // Compare using division to prevent (mid * mid) from overflowing
+            if (mid == x / mid) {
+                return mid; // Exact square root found
+            } 
+            else if (mid < x / mid) {
+                ans = mid;       // mid is a possible answer; store it
+                left = mid + 1;  // Look for a larger valid integer
+            } 
+            else {
+                right = mid - 1; // mid is too big; look at smaller integers
+            }
+        }
+        
+        return ans;
+    }
+};
